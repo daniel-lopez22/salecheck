@@ -1,55 +1,75 @@
-# SaleCheck Product Requirements Document (v0.1)
+# SaleCheck Product Requirements (v0.1)
 
-## Problem Statement
-Retail stores advertise many products as being "on sale," but shoppers often lack historical price information to determine whether those sales are actually good deals.
+## Problem
 
-SaleCheck aims to provide historical pricing data and simple deal analysis to help users make informed purchasing decisions.
+Weekly ads make products look like good deals, but that label does not say whether the price is actually low compared to previous weeks.
 
-## MVP Scope
+SaleCheck keeps a historical record of advertised prices so current sales can be checked against past observations.
 
-### In Scope
-* Scrape Fry's weekly ad
-* Store product prices and observation dates
-* Maintain historical price records
-* Search products by name
-* View price history for a product
-* Label prices as:
-  * Good deal
-  * Average deal
-  * Bad deal
+## Goal
 
-### Out of Scope
-* Multiple stores
-* User accounts
-* Notifications
-* Mobile applications
-* Coupons and loyalty programs
-* Advanced product matching
-* AI recommendations
+The first version should answer this question for Fry's weekly ads:
 
-## User Stories
+**Is the current advertised price actually a good deal based on the prices seen before?**
 
-### Product Search
-As a user, I want to search for a product so I can find previous price records.
+## Scope
 
-### Price History
-As a user, I want to view historical prices so I can determine whether the current sale is a good deal.
+### In scope
 
-### Deal Rating
-As a user, I want the application to classify prices as good, average, or bad based on historical observations.
+- collect product data from Fry's weekly ad
+- store product prices and observation dates
+- keep historical price records over repeated runs
+- search products by name
+- display price history for a product
+- classify a current price as:
+  - good deal
+  - average deal
+  - bad deal
 
-## Non-Goals
-SaleCheck v0.1 will not:
-* Compare multiple stores
-* Provide personalized recommendations
-* Send alerts or notifications
-* Include a mobile app
-* Use machine learning or AI
+### Out of scope
 
-## Success Criteria
-The MVP will be considered successful if:
+- multiple stores
+- user accounts
+- notifications
+- mobile applications
+- coupons and loyalty programs
+- advanced product matching
+- recommendation systems
+
+## User stories
+
+### Search
+As a user, I want to search for a product by name so I can find matching price records.
+
+### History
+As a user, I want to view a product's historical prices so I can judge whether the current sale is worth buying.
+
+### Deal classification
+As a user, I want the current price to be labeled using simple historical rules so I can make a decision quickly.
+
+## Constraints
+
+- development should remain free and local-first
+- the first version should run on a laptop
+- open-source tools should be preferred
+- paid APIs should be avoided
+- Playwright should only be introduced if simpler scraping methods fail
+
+## Non-goals
+
+Version 0.1 does not attempt to solve product matching across multiple stores, personalized recommendations, or real-time alerting.
+
+## Success criteria
+
+SaleCheck v0.1 is successful when:
+
 1. Fry's weekly ad data can be collected repeatedly
-2. Historical prices are stored successfully
-3. Users can search for products
-4. Users can view price history
-5. The system can classify current prices using simple deal logic
+2. historical price observations are stored successfully
+3. products can be searched by name
+4. price history can be displayed for a product
+5. current prices can be classified using a simple rules-based approach
+
+## Notes
+
+This version is meant to prove the core pipeline first: ingestion, storage, retrieval, and basic deal analysis.
+More advanced comparison logic can come later after the data model and scraper are stable.
